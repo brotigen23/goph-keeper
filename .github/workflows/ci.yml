@@ -1,0 +1,21 @@
+name: Go CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: 'off'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/services/auth/go.mod
+          cache-dependency-path: backend/services/*/go.sum
+      - run: make generate
+      - run: make build
+      - run: make test

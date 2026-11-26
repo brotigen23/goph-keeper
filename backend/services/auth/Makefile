@@ -21,6 +21,3 @@ run: generate
 
 test: generate
 	$(GO) test ./...
-
-# TODO: Перенести CI в .github/workflows и добавить сборку, go test -race и проверку покрытия.
-# Проверять оба модуля и покрытие всей системы не ниже 80%.

@@ -8,11 +8,13 @@
 
 ## Build, Test, and Run
 
-Use Go 1.23.7 or newer. The root Makefile references legacy client and server directories, so run commands from the service module directories. For local development, initialize a workspace from the repository root with `go work init ./backend/services/auth ./backend/services/shared` if you do not already have one. Keep that workspace local.
+Use Go 1.23.7 or newer and Make. Run these commands from the repository root.
 
-- In `backend/services/auth/`, run `go run github.com/google/wire/cmd/wire ./internal/transport/http` to generate the auth injector on a fresh checkout or after changing its providers. The generated `wire_gen.go` is ignored by Git.
-- In the auth module, run `go build -o bin/auth ./cmd` to build the service or `make run` to start it on port 8080.
-- In each module directory, run `go test ./...` to check all packages in that module. Use `go test -cover ./...` to inspect coverage.
+- `make generate` generates the auth injector with the Wire version pinned in the auth Makefile. The generated `wire_gen.go` is ignored by Git.
+- `make build` builds auth into `bin/auth`. `make run` starts it on port 8080.
+- `make test` runs tests in both Go modules. Build, run, and test generate the injector when needed.
+
+The modules resolve locally without a Go workspace. CI sets `GOWORK=off` and runs generation, build, and tests. To inspect coverage locally, run `go test -cover ./...` in each module after generation.
 
 ## Coding Style
 
@@ -20,7 +22,7 @@ Run `gofmt -w` on changed Go files. Use tabs for indentation, short lowercase pa
 
 ## Testing
 
-Use Go’s standard `testing` package. Place automated tests next to the code in `*_test.go` files and name test functions `TestXxx`. The repository has no defined coverage threshold. For a manual auth check, start the service and send the requests in `backend/services/auth/test/` with matching, nonempty test credentials, registering before logging in. The in-memory repository resets on restart.
+Use Go’s standard `testing` package. Place automated tests next to the code in `*_test.go` files and name test functions `TestXxx`. The specification requires at least 80% unit-test coverage across the system. For a manual auth check, start the service and send the requests in `backend/services/auth/test/` with matching, nonempty test credentials, registering before logging in. The in-memory repository resets on restart.
 
 ## Commits and Pull Requests
 
