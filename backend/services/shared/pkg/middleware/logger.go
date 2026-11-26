@@ -7,6 +7,8 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// RequestLogger logs the method, route pattern, status, and elapsed time
+// after the remaining handlers finish.
 func RequestLogger(logger *slog.Logger) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		start := time.Now()
@@ -21,6 +23,8 @@ func RequestLogger(logger *slog.Logger) gin.HandlerFunc {
 	}
 }
 
+// REVIEW: В репозитории нет вызовов. При совместном подключении дублирует запись ErrorHandler.
+// ErrorLogger logs the route pattern when a handler records an error.
 func ErrorLogger(logger *slog.Logger) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		c.Next()
