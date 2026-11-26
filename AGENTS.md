@@ -11,10 +11,12 @@
 Use Go 1.23.7 or newer and Make. Run these commands from the repository root.
 
 - `make generate` generates the auth injector with the Wire version pinned in the auth Makefile. The generated `wire_gen.go` is ignored by Git.
-- `make build` builds auth into `bin/auth`. `make run` starts it on port 8080.
+- `make build` builds auth into `bin/auth`. `make run` starts it on port 8080 using the root `.env` or the process environment.
 - `make test` runs tests in both Go modules. Build, run, and test generate the injector when needed.
 
 The modules resolve locally without a Go workspace. CI sets `GOWORK=off` and runs generation, build, and tests. To inspect coverage locally, run `go test -cover ./...` in each module after generation.
+
+Copy `.env.example` to `.env` and replace the placeholder with the output of `openssl rand -base64 32`. The key must encode at least 32 random bytes. Configure the listen address with `GOPH_KEEPER_HTTP_ADDR`, token lifetime with `GOPH_KEEPER_JWT_TTL`, and Gin mode with `GIN_MODE`. Values in the process environment override `.env`, which overrides the defaults. Set `GOPH_KEEPER_ENV_FILE` to use a different file. If starting the binary directly, the default file is `.env` in the working directory. Inject a stable key from secret storage for deployed instances.
 
 ## Coding Style
 

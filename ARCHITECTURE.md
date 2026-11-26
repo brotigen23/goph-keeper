@@ -16,7 +16,7 @@ GophKeeper задуман как клиент-серверный менедже�
 
 ## Запуск и зависимости
 
-Точка входа [cmd/main.go](backend/services/auth/cmd/main.go) вызывает [app.Run](backend/services/auth/internal/app/app.go). Приложение добавляет middleware журналирования, обработки ошибок и восстановления после паники, подключает маршруты под `/api` и слушает порт 8080.
+Точка входа [cmd/main.go](backend/services/auth/cmd/main.go) вызывает [app.Run](backend/services/auth/internal/app/app.go). Перед запуском приложение загружает ключ подписи из `GOPH_KEEPER_JWT_KEY` в окружении или из файла `.env`. Приложение добавляет middleware журналирования, обработки ошибок и восстановления после паники, подключает маршруты под `/api` и слушает порт 8080.
 
 При подключении маршрутов [router.go](backend/services/auth/internal/transport/http/router.go) вызывает `WireInitHandler`. Google Wire генерирует эту функцию по провайдерам из [wire.go](backend/services/auth/internal/transport/http/wire.go). Два сценария получают общий экземпляр репозитория, а HTTP-обработчик получает контроллер и JWT-сервис. Генерация выполняется перед сборкой. Порядок локальной настройки описан в [AGENTS.md](AGENTS.md).
 

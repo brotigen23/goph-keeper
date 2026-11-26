@@ -3,12 +3,19 @@ package app
 import (
 	"log/slog"
 
+	"github.com/brotigen23/goph-keeper/auth/internal/config"
 	"github.com/brotigen23/goph-keeper/auth/internal/transport/http"
 	"github.com/brotigen23/goph-keeper/shared/pkg/middleware"
 	"github.com/gin-gonic/gin"
 )
 
 func Run() error {
+	cfg, err := config.Load()
+	if err != nil {
+		return err
+	}
+
+	gin.SetMode(cfg.GinMode)
 	r := gin.New()
 	r.Use(
 		middleware.RequestLogger(slog.Default()),
@@ -16,8 +23,7 @@ func Run() error {
 		gin.Recovery(),
 	)
 	api := r.Group("/api")
-	http.NewRoute(api)
+	http.NewRoute(api, cfg.JWTSigningKey, cfg.JWTTTL)
 
-	err := r.Run(":8080")
-	return err
+	return r.Run(cfg.HTTPAddr)
 }

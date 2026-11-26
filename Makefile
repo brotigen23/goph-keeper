@@ -2,6 +2,7 @@
 
 GO ?= go
 BUILDDIR ?= bin
+GOPH_KEEPER_ENV_FILE ?= .env
 AUTH_DIR := backend/services/auth
 SHARED_DIR := backend/services/shared
 
@@ -16,7 +17,7 @@ generate:
 	$(MAKE) -C $(AUTH_DIR) generate GO="$(GO)"
 
 run:
-	$(MAKE) -C $(AUTH_DIR) run GO="$(GO)"
+	GOPH_KEEPER_ENV_FILE="$(abspath $(GOPH_KEEPER_ENV_FILE))" $(MAKE) -C $(AUTH_DIR) run GO="$(GO)"
 
 test:
 	$(MAKE) -C $(AUTH_DIR) test GO="$(GO)"

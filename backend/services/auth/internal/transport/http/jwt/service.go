@@ -1,7 +1,6 @@
 package jwt
 
 import (
-	"log"
 	"time"
 
 	"github.com/golang-jwt/jwt/v4"
@@ -25,7 +24,6 @@ func New(key string, options ...Option) Service {
 	for _, f := range options {
 		f(ret)
 	}
-	log.Println(ret)
 	return ret
 }
 
@@ -47,6 +45,6 @@ func (s *service) Generate(id int) (string, error) {
 }
 
 func (s *service) Parse(string, jwt.Claims) error {
+	// REVIEW: До реализации проверки возвращать явную ошибку, чтобы заглушка не подтверждала токен.
 	return nil
 }
-	// REVIEW: До реализации проверки возвращать явную ошибку, чтобы заглушка не подтверждала токен.

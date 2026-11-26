@@ -4,21 +4,18 @@
 package http
 
 import (
+	"time"
+
 	"github.com/brotigen23/goph-keeper/auth/internal/infrastructure/repository/memory"
 	"github.com/brotigen23/goph-keeper/auth/internal/transport/http/jwt"
 	"github.com/brotigen23/goph-keeper/auth/internal/usecase"
 	"github.com/google/wire"
 )
 
-var DefaultJWTKey = wire.Value("secret")
-
-var DefaultJWTOptions = wire.Value([]jwt.Option{})
-
-func ProviteJWTService(key string, options ...jwt.Option) jwt.Service {
-	return jwt.New(key, options...)
-// REVIEW: Исправить опечатку в имени провайдера на ProvideJWTService.
+func ProvideJWTService(key string, ttl time.Duration) jwt.Service {
+	return jwt.New(key, jwt.WithTTL(ttl))
 }
-func WireInitHandler() *handler {
+func WireInitHandler(jwtKey string, jwtTTL time.Duration) *handler {
 	wire.Build(
 
 		// repo
@@ -28,9 +25,7 @@ func WireInitHandler() *handler {
 		usecase.NewVerifyUserUseCase,
 		// controllers
 		NewController,
-		DefaultJWTKey,
-		DefaultJWTOptions,
-		ProviteJWTService,
+		ProvideJWTService,
 
 		newHandler,
 	)

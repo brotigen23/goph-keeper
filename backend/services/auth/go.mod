@@ -2,8 +2,10 @@ module github.com/brotigen23/goph-keeper/auth
 
 go 1.23.7
 
+require github.com/brotigen23/goph-keeper/shared v0.0.0
+
 require (
-	github.com/brotigen23/goph-keeper/shared v0.0.0
+	github.com/joho/godotenv v1.5.1
 	github.com/bytedance/sonic v1.13.3 // indirect
 	github.com/bytedance/sonic/loader v0.2.4 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect
@@ -17,6 +19,7 @@ require (
 	github.com/goccy/go-json v0.10.5 // indirect
 	github.com/golang-jwt/jwt/v4 v4.5.2 // indirect
 	github.com/google/wire v0.6.0 // indirect
+	github.com/joho/godotenv v1.5.1 // indirect
 	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/cpuid/v2 v2.2.11 // indirect
 	github.com/leodido/go-urn v1.4.0 // indirect
