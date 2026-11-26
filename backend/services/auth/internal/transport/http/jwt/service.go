@@ -49,3 +49,4 @@ func (s *service) Generate(id int) (string, error) {
 func (s *service) Parse(string, jwt.Claims) error {
 	return nil
 }
+	// REVIEW: До реализации проверки возвращать явную ошибку, чтобы заглушка не подтверждала токен.

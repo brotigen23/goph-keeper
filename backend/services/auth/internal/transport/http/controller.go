@@ -8,6 +8,7 @@ import (
 	"github.com/brotigen23/goph-keeper/auth/internal/usecase"
 )
 
+// REVIEW: Контроллер только перекладывает поля, а результат сводится к ID. Оценить вызов сценариев напрямую из handler.
 type controller struct {
 	ucRegister *usecase.CreateUserUseCase
 	ucVerify   *usecase.VerifyUserUseCase

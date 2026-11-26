@@ -40,6 +40,7 @@ func (h *handler) register(ctx *gin.Context) {
 	}
 	ctx.Header("JWT", token)
 	ctx.Status(http.StatusAccepted)
+	// REVIEW: Регистрация уже завершена. Для синхронной выдачи токена выбрать 201, для входа — 200.
 }
 
 func (h *handler) login(ctx *gin.Context) {

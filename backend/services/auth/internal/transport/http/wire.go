@@ -16,6 +16,7 @@ var DefaultJWTOptions = wire.Value([]jwt.Option{})
 
 func ProviteJWTService(key string, options ...jwt.Option) jwt.Service {
 	return jwt.New(key, options...)
+// REVIEW: Исправить опечатку в имени провайдера на ProvideJWTService.
 }
 func WireInitHandler() *handler {
 	wire.Build(

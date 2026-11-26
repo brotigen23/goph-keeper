@@ -14,6 +14,7 @@ func WithTTL(ttl time.Duration) Option {
 	}
 }
 
+// REVIEW: Исправить опечатку Algorithm. Пока поддерживается только HS256, опция выбора избыточна.
 type Algotithm int
 
 const (

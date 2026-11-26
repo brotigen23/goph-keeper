@@ -8,6 +8,7 @@ type AuthModule struct {
 	Controller *controller
 }
 
+// REVIEW: RegisterRoutes точнее описывает добавление маршрутов в существующую группу.
 func NewRoute(rg *gin.RouterGroup) {
 	h := WireInitHandler()
 	authGroup := rg.Group("/auth")
