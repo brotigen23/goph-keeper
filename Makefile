@@ -1,29 +1,23 @@
-BUILDDIR=bin
+.DEFAULT_GOAL := all
 
-all:
-	cd client/
-	make
+GO ?= go
+BUILDDIR ?= bin
+AUTH_DIR := backend/services/auth
+SHARED_DIR := backend/services/shared
+
+.PHONY: all build generate run test
+
+all: build
 
 build:
-	go build -o ${BUILDDIR}/client cmd/client/main.go
+	$(MAKE) -C $(AUTH_DIR) build GO="$(GO)" BUILDDIR="$(abspath $(BUILDDIR))"
 
-create-docker-images:
+generate:
+	$(MAKE) -C $(AUTH_DIR) generate GO="$(GO)"
 
-
-docker-image-client:
-	docker build --tag goph-keeper-client ./client
-
+run:
+	$(MAKE) -C $(AUTH_DIR) run GO="$(GO)"
 
 test:
-	cd client/ && go test ./...
-	cd server && go test ./...
-
-.PHONY: all build all docker-image-client
-
-swag:
-	~/go/bin/swag init \
-    -g ./server/cmd/server/main.go \
-	--output ./docs \
-    --parseDependency \
-    --parseInternal \
-    --parseDepth 3
+	$(MAKE) -C $(AUTH_DIR) test GO="$(GO)"
+	cd $(SHARED_DIR) && $(GO) test ./...

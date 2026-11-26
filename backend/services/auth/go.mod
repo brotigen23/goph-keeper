@@ -3,6 +3,7 @@ module github.com/brotigen23/goph-keeper/auth
 go 1.23.7
 
 require (
+	github.com/brotigen23/goph-keeper/shared v0.0.0
 	github.com/bytedance/sonic v1.13.3 // indirect
 	github.com/bytedance/sonic/loader v0.2.4 // indirect
 	github.com/cloudwego/base64x v0.1.5 // indirect
@@ -33,3 +34,5 @@ require (
 	google.golang.org/protobuf v1.36.6 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
+
+replace github.com/brotigen23/goph-keeper/shared => ../shared
