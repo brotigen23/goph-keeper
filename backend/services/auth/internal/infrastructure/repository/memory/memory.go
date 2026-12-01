@@ -29,14 +29,14 @@ func (r *repo) Create(ctx context.Context, user *domain.User) error {
 }
 
 func (r *repo) Update(context.Context, domain.Updates) (*domain.User, error) {
+	// REVIEW: Пара nil, nil сообщает об успехе без обновления. Убрать метод из контракта до реализации.
 	return nil, nil
 }
-	// REVIEW: Пара nil, nil сообщает об успехе без обновления. Убрать метод из контракта до реализации.
 
 func (r *repo) Get(ctx context.Context, filter domain.Filter) (*domain.User, error) {
+	// REVIEW: Пустой фильтр возвращает произвольного пользователя. Отклонять запрос без критериев.
 	for _, v := range r.users {
 		if filter.ID != nil && *filter.ID != v.ID {
-	// REVIEW: Пустой фильтр возвращает произвольного пользователя. Отклонять запрос без критериев.
 			continue
 		}
 		if filter.Login != nil && *filter.Login != v.Login {
