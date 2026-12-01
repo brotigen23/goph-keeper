@@ -22,6 +22,8 @@ type Config struct {
 	JWTTTL time.Duration
 	// GinMode controls Gin's operating mode.
 	GinMode string
+	// SwaggerEnabled exposes the Swagger UI and OpenAPI document.
+	SwaggerEnabled bool
 }
 
 // Load reads the auth service configuration from the environment and an optional .env file.
@@ -67,5 +69,12 @@ func Load() (Config, error) {
 	default:
 		return Config{}, errors.New("GIN_MODE must be debug, release or test")
 	}
-	return Config{JWTSigningKey: string(key), HTTPAddr: addr, JWTTTL: ttl, GinMode: mode}, nil
+	swaggerEnabled, err := strconv.ParseBool(lookup("GOPH_KEEPER_SWAGGER_ENABLED", "false"))
+	if err != nil {
+		return Config{}, errors.New("GOPH_KEEPER_SWAGGER_ENABLED must be a boolean")
+	}
+	return Config{
+		JWTSigningKey: string(key), HTTPAddr: addr, JWTTTL: ttl, GinMode: mode,
+		SwaggerEnabled: swaggerEnabled,
+	}, nil
 }

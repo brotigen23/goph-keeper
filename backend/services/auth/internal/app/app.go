@@ -16,6 +16,10 @@ func Run() error {
 	}
 
 	gin.SetMode(cfg.GinMode)
+	return newRouter(cfg).Run(cfg.HTTPAddr)
+}
+
+func newRouter(cfg config.Config) *gin.Engine {
 	r := gin.New()
 	r.Use(
 		middleware.RequestLogger(slog.Default()),
@@ -24,6 +28,8 @@ func Run() error {
 	)
 	api := r.Group("/api")
 	http.NewRoute(api, cfg.JWTSigningKey, cfg.JWTTTL)
-
-	return r.Run(cfg.HTTPAddr)
+	if cfg.SwaggerEnabled {
+		http.RegisterSwagger(r)
+	}
+	return r
 }
