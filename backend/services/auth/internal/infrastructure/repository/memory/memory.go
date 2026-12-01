@@ -7,6 +7,8 @@ import (
 	"github.com/brotigen23/goph-keeper/auth/internal/domain"
 )
 
+// TODO: Синхронизировать чтение и сделать проверку логина и вставку атомарными.
+// Проверить под go test -race, что из параллельных регистраций одного логина проходит одна.
 type repo struct {
 	users map[int]domain.User
 }

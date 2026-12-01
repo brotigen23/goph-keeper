@@ -16,6 +16,7 @@ func Run() error {
 	}
 
 	gin.SetMode(cfg.GinMode)
+	// TODO: Настроить таймауты сервера и TLS либо документировать обязательный TLS-прокси.
 	return newRouter(cfg).Run(cfg.HTTPAddr)
 }
 

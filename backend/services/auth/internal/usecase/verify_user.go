@@ -43,6 +43,7 @@ func (u *VerifyUserUseCase) Execute(ctx context.Context, input VerifyUserInput) 
 	filter := domain.Filter{
 		Login: &input.Login,
 	}
+	// TODO: Отличать отсутствие пользователя от сбоя репозитория.
 	user, err := u.repo.Get(ctx, filter)
 	if err != nil {
 		return nil, ErrUserNotFound

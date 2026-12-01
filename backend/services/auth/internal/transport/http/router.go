@@ -14,6 +14,9 @@ type AuthModule struct {
 func NewRoute(rg *gin.RouterGroup, jwtKey string, jwtTTL time.Duration) {
 	h := WireInitHandler(jwtKey, jwtTTL)
 	authGroup := rg.Group("/auth")
+	// TODO: Ограничить частоту входа и регистрации.
 	authGroup.POST("/register", h.register)
 	authGroup.POST("/login", h.login)
+	// TODO: После проверки JWT добавить серверное хранение, синхронизацию и CLI.
+	// Шифровать данные, проверять владельца на каждой операции и тестировать изоляцию.
 }

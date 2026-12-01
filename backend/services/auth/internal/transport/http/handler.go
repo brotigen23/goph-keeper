@@ -8,6 +8,7 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+// TODO: Ограничить размер JSON-тела входа и регистрации, добавить тесты HTTP-ответов.
 type handler struct {
 	controller *controller
 	jwtService jwt.Service

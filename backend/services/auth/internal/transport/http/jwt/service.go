@@ -6,6 +6,7 @@ import (
 	"github.com/golang-jwt/jwt/v4"
 )
 
+// TODO: Сократить срок действия токена по умолчанию.
 const defaultTTL = time.Hour * 100
 
 type service struct {
@@ -44,6 +45,8 @@ func (s *service) Generate(id int) (string, error) {
 	return tokenString, nil
 }
 
+// TODO: Проверять подпись, алгоритм, обязательный срок действия и ID пользователя.
+// Добавить тесты принятия действительного токена и отклонения недействительного.
 func (s *service) Parse(string, jwt.Claims) error {
 	// REVIEW: До реализации проверки возвращать явную ошибку, чтобы заглушка не подтверждала токен.
 	return nil

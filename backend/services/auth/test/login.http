@@ -1,3 +1,5 @@
+# TODO: Указать одинаковые непустые тестовые пароли в примерах входа и регистрации.
+
 POST http://localhost:8080/api/auth/login HTTP/1.1
 content-type: application/json
 

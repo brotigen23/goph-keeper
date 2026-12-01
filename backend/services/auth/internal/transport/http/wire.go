@@ -19,6 +19,8 @@ func WireInitHandler(jwtKey string, jwtTTL time.Duration) *handler {
 	wire.Build(
 
 		// repo
+		// TODO: Подключить БД с миграциями, стабильными ID и уникальными логинами.
+		// Проверить сохранность учётных записей после перезапуска.
 		memory.New,
 		// usecases
 		usecase.NewCreateUserUseCase,
