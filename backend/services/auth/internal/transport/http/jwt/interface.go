@@ -1,8 +1,7 @@
 package jwt
 
-import "github.com/golang-jwt/jwt/v4"
-
+// Service signs tokens and extracts the user ID from verified tokens.
 type Service interface {
 	Generate(int) (string, error)
-	Parse(string, jwt.Claims) error
+	Parse(string) (int, error)
 }

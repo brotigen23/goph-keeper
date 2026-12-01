@@ -59,7 +59,7 @@ func Load() (Config, error) {
 	if splitErr != nil || portErr != nil || portNumber == 0 {
 		return Config{}, errors.New("GOPH_KEEPER_HTTP_ADDR must be a host:port address with a port from 1 to 65535")
 	}
-	ttl, err := time.ParseDuration(lookup("GOPH_KEEPER_JWT_TTL", "100h"))
+	ttl, err := time.ParseDuration(lookup("GOPH_KEEPER_JWT_TTL", "15m"))
 	if err != nil || ttl <= 0 {
 		return Config{}, errors.New("GOPH_KEEPER_JWT_TTL must be a positive Go duration")
 	}

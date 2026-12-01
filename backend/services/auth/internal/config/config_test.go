@@ -59,7 +59,7 @@ func TestLoadRuntimeSettings(t *testing.T) {
 	path := filepath.Join(t.TempDir(), ".env")
 	t.Setenv("GOPH_KEEPER_ENV_FILE", path)
 	cfg, err := Load()
-	if err != nil || cfg.HTTPAddr != ":8080" || cfg.JWTTTL != 100*time.Hour || cfg.GinMode != "debug" {
+	if err != nil || cfg.HTTPAddr != ":8080" || cfg.JWTTTL != 15*time.Minute || cfg.GinMode != "debug" {
 		t.Fatalf("unexpected defaults: %v", err)
 	}
 	if err := os.WriteFile(path, []byte("GOPH_KEEPER_HTTP_ADDR=:9090\nGOPH_KEEPER_JWT_TTL=45m\nGIN_MODE=release\n"), 0600); err != nil {
